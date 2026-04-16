@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darshan Pristine Goods</title>
+
+<style>
+body {font-family: Arial; margin:0; background:#f4f8f4;}
+header {background:#2e7d32; color:white; text-align:center; padding:20px;}
+header img {width:120px; border-radius:50%; margin-bottom:10px;}
+section {padding:20px;}
+h2 {color:#2e7d32;}
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card {
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  text-align:center;
+  box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+button {
+  margin-top:10px;
+  padding:10px;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  width:100%;
+  font-weight:bold;
+}
+
+.whatsapp {background:#25D366; color:white;}
+.upi {background:#ff9800; color:white;}
+
+footer {background:#1b5e20; color:white; text-align:center; padding:10px;}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="photo/darshan p.jpeg" alt="Logo">
+<h1>Darshan Pristine Goods</h1>
+<p>Pure, Natural & Healthy Dehydrated Products</p>
+</header>
+
+<section>
+<h2>Our Products</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="photo/d6.jpeg">
+<h3>Banana Powder</h3>
+<button class="whatsapp" onclick="order('Banana Powder')">Order WhatsApp</button>
+<button class="upi" onclick="pay('Banana Powder',199)">Pay ₹199</button>
+</div>
+
+<div class="card">
+<img src="photo/d10.jpeg">
+<h3>Moringa Powder</h3>
+<button class="whatsapp" onclick="order('Moringa Powder')">Order WhatsApp</button>
+<button class="upi" onclick="pay('Moringa Powder',249)">Pay ₹249</button>
+</div>
+
+<div class="card">
+<img src="photo/d9.jpeg">
+<h3>Beetroot Powder</h3>
+<button class="whatsapp" onclick="order('Beetroot Powder')">Order WhatsApp</button>
+<button class="upi" onclick="pay('Beetroot Powder',199)">Pay ₹199</button>
+</div>
+
+<div class="card">
+<img src="photo/d8.jpeg">
+<h3>Curry Leaves Powder</h3>
+<button class="whatsapp" onclick="order('Curry Leaves Powder')">Order WhatsApp</button>
+<button class="upi" onclick="pay('Curry Leaves Powder',149)">Pay ₹149</button>
+</div>
+
+<div class="card">
+<img src="photo/d2.jpeg">
+<h3>Tomato Powder</h3>
+<button class="whatsapp" onclick="order('Tomato Powder')">Order WhatsApp</button>
+<button class="upi" onclick="pay('Tomato Powder',179)">Pay ₹179</button>
+</div>
+
+<div class="card">
+<img src="photo/d5.jpeg">
+<h3>Ginger Powder</h3>
+<button class="whatsapp" onclick="order('Ginger Powder')">Order WhatsApp</button>
+<button class="upi" onclick="pay('Ginger Powder',199)">Pay ₹199</button>
+</div>
+
+<div class="card">
+<img src="photo/d5.jpeg">
+<h3>carrot Powder</h3>
+<button class="whatsapp" onclick="order('carrot Powder')">Order WhatsApp</button>
+<button class="upi" onclick="pay('Ginger Powder',199)">Pay ₹199</button>
+</div>
+
+</div>
+
+</section>
+
+<section>
+<h2>Gallery</h2>
+<img src="photo/d2.jpeg" style="width:100%; margin-bottom:10px;">
+<img src="photo/d7.jpeg" style="width:100%; margin-bottom:10px;">
+<img src="photo/d8.jpeg" style="width:100%; margin-bottom:10px;">
+<img src="photo/d12.jpeg" style="width:100%; margin-bottom:10px;">
+</section>
+
+<section>
+<h2>Contact</h2>
+<p>📍 Umbarkhede, Taluka Chalisgaon, Dist. Jalgaon</p>
+<p>📞 7972126258</p>
+</section>
+
+<footer>
+<p>© 2026 Darshan Pristine Goods</p>
+</footer>
+
+<script>
+function order(product){
+ let number = "917972126258";
+ let msg = "Hello, I want to order " + product;
+ window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(msg));
+}
+
+function pay(product, price){
+
+ let upiID = "nevareroshani9@oksbi";
+ let name = "Darshan Pristine Goods";
+
+ let url = `upi://pay?pa=${upiID}&pn=${encodeURIComponent(name)}&am=${price}&cu=INR`;
+
+ // mobile check
+ if (/Android|iPhone/i.test(navigator.userAgent)) {
+   window.location.href = url;
+ } else {
+   alert("UPI payment mobile me hi open hota hai. Please open this website on your phone.");
+ }
+}
+
+<section>
+<h2>Customer Reviews</h2>
+
+<div id="reviews"></div>
+
+<input type="text" id="name" placeholder="Your Name" style="width:100%; padding:10px; margin-bottom:10px;">
+<textarea id="reviewText" placeholder="Write your review" style="width:100%; padding:10px; margin-bottom:10px;"></textarea>
+
+<button onclick="addReview()" style="background:#2e7d32; color:white;">
+Submit Review
+</button>
+
+</section>
+
+function addReview(){
+ let name = document.getElementById('name').value;
+ let text = document.getElementById('reviewText').value;
+
+ if(name === '' || text === ''){
+   alert('Please fill all fields');
+   return;
+ }
+
+ let reviewBox = document.getElementById('reviews');
+
+ let div = document.createElement('div');
+ div.innerHTML = "<strong>" + name + "</strong><p>" + text + "</p>";
+
+ reviewBox.prepend(div);
+
+ document.getElementById('name').value = '';
+ document.getElementById('reviewText').value = '';
+}
+
+</script>
+
+</body>
+</html>
